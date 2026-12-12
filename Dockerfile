@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-FROM --platform=$BUILDPLATFORM ghcr.io/usa-reddragon/rust-cross:1.100.1@sha256:ece7507423cc929c393fd30cfc1317acb602743b93837e9aaf953b756ed93d92 AS builder
+FROM --platform=$BUILDPLATFORM ghcr.io/usa-reddragon/rust-cross:1.100.1@sha256:8fc0807b1768d09f8a926065904e912fd6818f0e676624a79884cb8cf418ba6b AS builder
 
 ARG TARGETARCH
 ARG PKG_VERSION=dev
