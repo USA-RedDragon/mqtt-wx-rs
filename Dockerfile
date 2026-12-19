@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-FROM --platform=$BUILDPLATFORM ghcr.io/usa-reddragon/rust-cross:1.100.1@sha256:8fc0807b1768d09f8a926065904e912fd6818f0e676624a79884cb8cf418ba6b AS builder
+FROM --platform=$BUILDPLATFORM ghcr.io/usa-reddragon/rust-cross:1.100.1@sha256:77a0871ea4457ae90e30b48947711dee5eff506e6b08534f91d3291f11d94242 AS builder
 
 ARG TARGETARCH
 ARG PKG_VERSION=dev
@@ -33,7 +33,7 @@ RUN export RUST_TARGET="$(cat /tmp/rust_target)" && \
 
 FROM scratch
 
-COPY --from=alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
 COPY --from=builder /mqtt-wx /mqtt-wx
 
